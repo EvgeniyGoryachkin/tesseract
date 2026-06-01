@@ -9,7 +9,20 @@ from pdf2image import convert_from_bytes
 from logger import logger
 
 os.environ["QT_QPA_PLATFORM"] = "xcb"
+# Указываем путь к Tesseract 4
+tesseract_path = "/home/zheka/new/PycharmProjects/teach_tesserasseract/sub_modules/tesseract4_project/bin/tesseract"
 
+# Проверяем, что файл существует
+if os.path.exists(tesseract_path):
+    pytesseract.pytesseract.tesseract_cmd = tesseract_path
+else:
+    print(f"Tesseract не найден по пути: {tesseract_path}")
+    # Попробуем найти в системе
+    pytesseract.pytesseract.tesseract_cmd = "tesseract"
+
+# Устанавливаем переменные окружения
+os.environ['TESSDATA_PREFIX'] = "/home/zheka/new/PycharmProjects/teach_tesserasseract/sub_modules/tesseract-4.1.0/tessdata"
+os.environ['LD_LIBRARY_PATH'] = "/home/zheka/new/PycharmProjects/teach_tesserasseract/sub_modules/tesseract4_project/lib"
 
 class OCRProcessor:
     def __init__(self, dpi=300, lang="rus", psm=6, min_area_ratio=0.0005, width_tolerance=0.3,
@@ -266,7 +279,7 @@ if __name__ == "__main__":
     parser.add_argument("--no-advanced", action="store_true", help="Отключить фильтрацию чертежей")
     args = parser.parse_args()
 
-    default_pdf = "/home/user/rep/teach_tesserasseract/pdf/processed/КЛАБ.302231.008СБ_180567923.dwg.pdf"
+    default_pdf = "/home/zheka/new/PycharmProjects/teach_tesserasseract/pdf/РНАТ.304274.040СБ_183441726.dwg.pdf"
     pdf_path = args.pdf_path
     if not pdf_path:
         if os.path.exists(default_pdf):

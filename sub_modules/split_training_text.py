@@ -3,7 +3,7 @@ import random
 import pathlib
 import subprocess
 
-training_text_file = 'langdata/eng.training_text'
+training_text_file = 'langdata/rus.training_text'
 
 lines = []
 
@@ -11,7 +11,7 @@ with open(training_text_file, 'r') as input_file:
     for line in input_file.readlines():
         lines.append(line.strip())
 
-output_directory = 'tesstrain/data/Apex-ground-truth'
+output_directory = 'tesstrain/data/rus_ground_truth'
 
 if not os.path.exists(output_directory):
     os.mkdir(output_directory)
@@ -33,7 +33,7 @@ for line in lines:
 
     subprocess.run([
         'text2image',
-        '--font=Apex',
+        '--font=italic',
         f'--text={line_training_text}',
         f'--outputbase={output_directory}/{file_base_name}',
         '--max_pages=1',

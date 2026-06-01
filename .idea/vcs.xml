@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/sub_modules/langdata/langdata_lstm" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/sub_modules/langdata_lstm" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/sub_modules/tesstrain" vcs="Git" />
+  </component>
+</project>

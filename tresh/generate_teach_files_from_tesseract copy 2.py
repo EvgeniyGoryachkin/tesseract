@@ -51,7 +51,7 @@ def create_box_file(text, path_to_save_box, font_path, font_size):
             box_file.write(f"{char} 0 {x} {y} {x + width} {y + height}\n")
             x += width + 2  # Смещаем x на ширину символа с учетом отступа
 
-training_text_file = r'/home/user/rep/teach_tesserasseract/sub_modules/langdata_lstm/rus/rus.training_text'
+training_text_file = r'/home/zheka/new/PycharmProjects/teach_tesserasseract/sub_modules/langdata/rus.training_text'
 
 lines = []
 
@@ -59,7 +59,7 @@ with open(training_text_file, 'r') as input_file:
     for line in input_file.readlines():
         lines.append(line.strip())
 
-output_directory = r'/home/user/rep/teach_tesserasseract/sub_modules/tesstrain/data/rus-ground-truth'
+output_directory = r'/home/zheka/new/PycharmProjects/teach_tesserasseract/sub_modules/tesstrain/data/rus-ground-truth'
 
 if not os.path.exists(output_directory):
     os.mkdir(output_directory)
@@ -78,16 +78,16 @@ for line in lines:
 
         # Создание файла .box
         box_file_path = os.path.join(output_directory, f'{training_text_file_name}_{line_count}.box')
-        create_box_file(line, box_file_path, r'/home/user/rep/teach_tesserasseract/fonts/gost_2.304.ttf', 45)
+        create_box_file(line, box_file_path, r'/home/zheka/new/PycharmProjects/teach_tesserasseract/fonts/gost_2.304.ttf', 45)
 
         file_base_name = fr'rus_{line_count}'
 
         path = fr'{output_directory}/{file_base_name}'
 
         # Создание обычного изображения
-        text_to_image(line, r'/home/user/rep/teach_tesserasseract/fonts/gost_2.304.ttf', 45, 980, 200, (255, 255, 255), (0, 0, 0), path)
+        text_to_image(line, r'/home/zheka/new/PycharmProjects/teach_tesserasseract/fonts/gost_2.304.ttf', 45, 980, 200, (255, 255, 255), (0, 0, 0), path)
 
         # Создание изображения с боксовыми линиями
-        text_to_image_with_boxes(line, r'/home/user/rep/teach_tesserasseract/fonts/gost_2.304.ttf', 45, 980, 200, (255, 255, 255), (0, 0, 0), path)
+        text_to_image_with_boxes(line, r'/home/zheka/new/PycharmProjects/teach_tesserasseract/fonts/gost_2.304.ttf', 45, 980, 200, (255, 255, 255), (0, 0, 0), path)
 
         line_count += 1
