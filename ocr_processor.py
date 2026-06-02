@@ -279,7 +279,7 @@ if __name__ == "__main__":
     parser.add_argument("--no-advanced", action="store_true", help="Отключить фильтрацию чертежей")
     args = parser.parse_args()
 
-    default_pdf = "/home/zheka/new/PycharmProjects/teach_tesserasseract/pdf/РНАТ.304274.040СБ_183441726.dwg.pdf"
+    default_pdf = "/home/zheka/new/PycharmProjects/teach_tesserasseract/pdf/РНАТ.304346.011СБ_182640920.dwg.pdf"
     pdf_path = args.pdf_path
     if not pdf_path:
         if os.path.exists(default_pdf):
